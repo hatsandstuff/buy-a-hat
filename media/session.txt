@@ -1,0 +1,338 @@
+One session, recorded as it happened, typing included, against a test shop on the same computer. The payment was
+pretend, and no wallet can pay the invoice. session.cast is the whole of it, for asciinema.
+
+================================================================================
+The door, 3 seconds in
+================================================================================
+$ node buy.mjs
+This is a test shop at 127.0.0.1:3984, not hatsandstuff.com. Don't pay its
+invoices.
+          __
+         /  '.             \ | /
+        /     )          -- (*) --
+       /   *   \           / | \
+      /         \            |
+  .__/___________\__.        |
+      ( -     - )            |
+      /\   ..  /\_________   |
+     /  \|||||/  _________)==#
+    /    \|||/  /            |
+   /      \|/   \            |
+  /______________\           |
+
+Hats & Stuff
+Bitcoin hats and stuff, made to order. You pay in sats, over Lightning.
+The wizard minds the till. He has never seen a bank card.
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+Design
+type to search
+> 21M                      Fixed supply
+  ₿                        The sign itself
+  > hat                    Says what it is
+  Blinded                  Signed, unseen
+  Horizon                  Orange on the horizon
+  SATOSHI                  An arcade title
+  Sat symbol               Small change
+  SATOSHI race             Driver unknown
+  21M Arcade               One more go
+  bitcoin lowercase        In italics
+1 of 32  arrows and Enter, Esc goes back
+
+================================================================================
+Searching, 5 seconds in
+================================================================================
+$ node buy.mjs
+This is a test shop at 127.0.0.1:3984, not hatsandstuff.com. Don't pay its
+invoices.
+          __
+         /  '.             \ | /
+        /     )          -- (*) --
+       /   *   \           / | \
+      /         \            |
+  .__/___________\__.        |
+      ( -     - )            |
+      /\   ..  /\_________   |
+     /  \|||||/  _________)==#
+    /    \|||/  /            |
+   /      \|/   \            |
+  /______________\           |
+
+Hats & Stuff
+Bitcoin hats and stuff, made to order. You pay in sats, over Lightning.
+The wizard minds the till. He has never seen a bank card.
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+Design
+search: 21m
+> 21M         Fixed supply
+  21M Arcade  One more go
+arrows and Enter, Esc goes back
+
+================================================================================
+Choosing a colour, 9 seconds in
+================================================================================
+$ node buy.mjs
+This is a test shop at 127.0.0.1:3984, not hatsandstuff.com. Don't pay its
+invoices.
+          __
+         /  '.             \ | /
+        /     )          -- (*) --
+       /   *   \           / | \
+      /         \            |
+  .__/___________\__.        |
+      ( -     - )            |
+      /\   ..  /\_________   |
+     /  \|||||/  _________)==#
+    /    \|||/  /            |
+   /      \|/   \            |
+  /______________\           |
+
+Hats & Stuff
+Bitcoin hats and stuff, made to order. You pay in sats, over Lightning.
+The wizard minds the till. He has never seen a bank card.
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+> Design: 21M
+> On: Classic dad cap
+Colour
+  black
+  darkgrey
+> navy
+  stone
+  khaki
+arrows and Enter, Esc goes back
+
+================================================================================
+The basket, 10 seconds in
+================================================================================
+$ node buy.mjs
+This is a test shop at 127.0.0.1:3984, not hatsandstuff.com. Don't pay its
+invoices.
+          __
+         /  '.             \ | /
+        /     )          -- (*) --
+       /   *   \           / | \
+      /         \            |
+  .__/___________\__.        |
+      ( -     - )            |
+      /\   ..  /\_________   |
+     /  \|||||/  _________)==#
+    /    \|||/  /            |
+   /      \|/   \            |
+  /______________\           |
+
+Hats & Stuff
+Bitcoin hats and stuff, made to order. You pay in sats, over Lightning.
+The wizard minds the till. He has never seen a bank card.
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+> Design: 21M
+> On: Classic dad cap
+> Colour: navy
+See it: http://127.0.0.1:3984/mockups/supply-navy.webp?v=5225861012
+How many: 1
+
+Your things
+  1 x 21M, classic dad cap, navy
+
+Next
+> Give an address and get the exact price
+  Add something else
+  Take something out
+  Leave
+arrows and Enter
+
+================================================================================
+The address, 22 seconds in
+================================================================================
+       /   *   \           / | \
+      /         \            |
+  .__/___________\__.        |
+      ( -     - )            |
+      /\   ..  /\_________   |
+     /  \|||||/  _________)==#
+    /    \|||/  /            |
+   /      \|/   \            |
+  /______________\           |
+
+Hats & Stuff
+Bitcoin hats and stuff, made to order. You pay in sats, over Lightning.
+The wizard minds the till. He has never seen a bank card.
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+> Design: 21M
+> On: Classic dad cap
+> Colour: navy
+See it: http://127.0.0.1:3984/mockups/supply-navy.webp?v=5225861012
+How many: 1
+
+Your things
+  1 x 21M, classic dad cap, navy
+
+> Next: Give an address and get the exact price
+
+The postage depends on the address, so the shop has to see it. It goes to
+127.0.0.1:3984 and nowhere else, and this program doesn't save it.
+
+> Deliver to: United Kingdom, as now
+Name: Satoshi Nakamoto
+Address: 1 Example Street
+Address, second line (optional):
+Town or city: London
+Postcode: SW1A 1AA
+With an email, the shop sends your confirmation and tracking there, and no
+marketing. Without one it can't write to you at all, so you'd need to keep the
+order's link.
+Email (optional):
+Printed on the packing slip.
+Gift message (optional):
+
+================================================================================
+The price, and a yes, 27 seconds in
+================================================================================
+Looking needs no address and no wallet. Ctrl-C leaves at any time.
+
+Prices are for one, with delivery (United Kingdom).
+> Design: 21M
+> On: Classic dad cap
+> Colour: navy
+See it: http://127.0.0.1:3984/mockups/supply-navy.webp?v=5225861012
+How many: 1
+
+Your things
+  1 x 21M, classic dad cap, navy
+
+> Next: Give an address and get the exact price
+
+The postage depends on the address, so the shop has to see it. It goes to
+127.0.0.1:3984 and nowhere else, and this program doesn't save it.
+
+> Deliver to: United Kingdom, as now
+Name: Satoshi Nakamoto
+Address: 1 Example Street
+Address, second line (optional):
+Town or city: London
+Postcode: SW1A 1AA
+With an email, the shop sends your confirmation and tracking there, and no
+marketing. Without one it can't write to you at all, so you'd need to keep the
+order's link.
+Email (optional):
+Printed on the packing slip.
+Gift message (optional):
+
+The exact price
+  1 x 21M cap, Navy
+
+  Things                  £23.03
+  Delivery                 £4.84
+  Total     £27.87 = 73,083 sats
+
+To Satoshi Nakamoto, 1 Example Street, London, SW1A 1AA, United Kingdom
+Usually 5 to 12 working days from payment to door.
+Made to order. Terms and returns: http://127.0.0.1:3984/terms and
+http://127.0.0.1:3984/returns
+This price holds for 7:00 more.
+
+Type yes to order: yes
+
+================================================================================
+The invoice, 28 seconds in
+================================================================================
+Copy this invoice, or scan the code:
+lnbcrt730820n1p4jah39pp506tsmxf84t58kusnudtdnvyve9xul9zp972x5jgg46vw6jxhp3musp59
+4h4730puphlf6fpgc6tdtft0hjv09a2rjk07yfxvxm498zetnm4dpgfrqhnt0esh5ekppwux2jm2lgkl
+344yv30kveulklxqzjc9qrsgqkk0zrlnknt3vq5z52cwfta706vxdx06dm39v3dexnwqh4paq6vnlddx
+gxtjcaycp5zzd4tjs4fdqdxj2e3uqnpyjyfyxhep6e0fpf20kucxzym
+
+Your order, if you need it again:
+http://127.0.0.1:3984/order/HS-W2PC0JHQ?t=EiDd2RX4GTp5k76kQLSRFTk5vJS4iNx_kTxYWf
+1yXIs
+
+
+
+    █▀▀▀▀▀█ █▀ ██▄▀█▀ ▄█▄  ▄█▀▀█ ▀ █ ▀█ ▄▀█▄█ █▄  █▀▀▀▀▀█
+    █ ███ █  ▀▄▀█▄▄▀██ ▄█ ▀█▄▄▀▄ █▀▄▄▀█ █▀ ▄ █▄▀▄ █ ███ █
+    █ ▀▀▀ █ █▄█  █▄█▄▀▄▄▀▀███▀▀▀█▀▄▀ █▄▄██▄█▀ █   █ ▀▀▀ █
+    ▀▀▀▀▀▀▀ █ █ █ █ ▀▄▀ ▀▄▀ █ ▀ █▄▀ ▀ ▀ █▄█▄▀ ▀ █ ▀▀▀▀▀▀▀
+    ▀█▀  █▀▄▀█▄▄▀  ██▀██▀▄▀███▀██▄▄▄█▀▀ ▄▀▄█▀▄▀█ █▀██  ██
+    █▄  █▀▀▄ ▀▀▄ ▀ █▄▀█▀ ▀▄   ▄  ▄ ▄ ▄█▄ ▀▀███  ▄▄ ▄▄█▀ ▀
+     █ ▀▄ ▀██ ▀ █ ▄▀▀▄    ▄█▀█▀ ▀ █▄█▄█▄▀▀▀▀█  █▀█▄▀▄▄▀█▄
+    ▄ ▀▄  ▀▀██ ███▀▀▀▄▀█▄▀ ▀█▀ ▄ ▀█▀█▀▄▀█▀█▄ ▀▀█▄▀ █▄█▀
+    ▄▀ ▄▀ ▀▀▄▄▄ ▀█▀ ▀ █▀▄█▄▀  ▀▀█▄▀ ▄▄█▄▀▀▄  ▀▀█▀▄ ▀▀█▄▀█
+    ▀▄█▀ █▀▀█▀▄▄ ▄▄ ▀ ▀   ██ █▀▄▀▀█▄▀█▀ ▄██▀ ▀█  ▄ █ ██▄█
+    █▄ ▄  ▀█ ▀▀▀█▄█▄▀█ ▄▀ █▀▄▀▀▀ ▀██▄▀██▀█ ▀█ █▄ █ ▀▀██ ▀
+     ▀▀▄  ▀ ▄█ █  ▄▀█▀▀█ ▄█▀▄█  █ ▀    ██▀▀█▀▄▀█ ▀ ▀ █ ▄▄
+     ▄ ▀█▀▀▀█▀ █▀  ██▀▀▄█▄█▀█▀▀▀█▄▀▀ ███▄▄█▄▀▀▄██▀▀▀█▀▄ █
+     ▄▄▀█ ▀ █▀▀ ▀███▄  ▀ ▄█ █ ▀ █▀█ █▄ ▄▄ █ ▀  ▀█ ▀ █▀█▄▀
+    ▀▄█ ▀▀▀█▀▀ █▄█▄  ▀█▄▄  █▀████    ▄ ▄ ▀▀▀ ▀█▄▀▀▀██▀██
+      ▄▄██▀█ ▄▄▀▀█▀▀▄ ▄█ █ █ ▄██ █▀ ██▀▄██▀▄▀ ██ █  ▄▄▀ ▄
+     ▀█▄▄▀▀▀▀▄▀▀██▀ ▀  ▀▀ ▀ ▄ █  ▄  █▀  █ ▀▄▄▀ ▄▀▄▄▄▀▀▄ █
+      ▀█▀█▀▀  ▀▀█▀█ ▀█▀▄███ █ ▄ ▀ ▀█▀▄▄▀▄▄ ▄▄▄▄▀▀██▀▄   ▀
+    █▄██▄ ▀▄███ ▀█▀█▀█▀▀ ▀▄▀█▄▄▀ ▄ ██▀▀██▀▄▀██ ▀▄▄▄  ▄█
+    ████ ▀▀▄▀█ █  ▄▄▄█▀▀█▄█▀ ██ █▀▀█▄██▀▀ ▄▄██▀█ ▀▀ ██ █▄
+      ▀▄█▄▀▀█▄█ ▀  ███▀ ▀█ █▀▀▄█▀██▀▄ ▀  █  ▄ ▀ █ ▄▀▀▀▄▀█
+    ▀█▄▀▀▀▀▀▄▄▀▀▄ ▄█▄▀ ▄▄█▄▄▀▀▀█ █▀▀ ▄▀▀▀▀▀█ ▀▀█ ██▀██▄ █
+       ▀  ▀ █▀ ▄  ▀▄▀██▄▄ █▀█▀▀▀█▀▄█ ▀ ▀▀▀▄█▄ ▄ █▀▀▀█▄▀█▄
+    █▀▀▀▀▀█ ▄███ █▀▄▀ ▄▀▀█▀▀█ ▀ ██ █▄▄ █▄██▀█ ▀▀█ ▀ █  ▀▄
+    █ ███ █  ▀█▀  ▄ ▀   ▀   █▀▀██ ▀▀   ▀▄ ▀ ██▀▀▀▀▀▀█▄  ▀
+    █ ▀▀▀ █ █▄▀█▀█  ▀█▀▀▀█▄ █▀█▄▀▄█▀▀█▀▀▄▀█▀▄▀▄ █▀█▀█▄█▀▀
+    ▀▀▀▀▀▀▀ ▀   ▀ ▀ ▀  ▀▀▀▀▀▀▀ ▀ ▀▀    ▀  ▀▀   ▀ ▀▀▀  ▀ ▀
+
+
+The invoice runs out at 21:30. This window will say when it's paid.
+Waiting for the payment. 9:59 left.
+
+================================================================================
+Paid, 36 seconds in
+================================================================================
+Your order, if you need it again:
+http://127.0.0.1:3984/order/HS-W2PC0JHQ?t=EiDd2RX4GTp5k76kQLSRFTk5vJS4iNx_kTxYWf
+1yXIs
+
+
+
+    █▀▀▀▀▀█ █▀ ██▄▀█▀ ▄█▄  ▄█▀▀█ ▀ █ ▀█ ▄▀█▄█ █▄  █▀▀▀▀▀█
+    █ ███ █  ▀▄▀█▄▄▀██ ▄█ ▀█▄▄▀▄ █▀▄▄▀█ █▀ ▄ █▄▀▄ █ ███ █
+    █ ▀▀▀ █ █▄█  █▄█▄▀▄▄▀▀███▀▀▀█▀▄▀ █▄▄██▄█▀ █   █ ▀▀▀ █
+    ▀▀▀▀▀▀▀ █ █ █ █ ▀▄▀ ▀▄▀ █ ▀ █▄▀ ▀ ▀ █▄█▄▀ ▀ █ ▀▀▀▀▀▀▀
+    ▀█▀  █▀▄▀█▄▄▀  ██▀██▀▄▀███▀██▄▄▄█▀▀ ▄▀▄█▀▄▀█ █▀██  ██
+    █▄  █▀▀▄ ▀▀▄ ▀ █▄▀█▀ ▀▄   ▄  ▄ ▄ ▄█▄ ▀▀███  ▄▄ ▄▄█▀ ▀
+     █ ▀▄ ▀██ ▀ █ ▄▀▀▄    ▄█▀█▀ ▀ █▄█▄█▄▀▀▀▀█  █▀█▄▀▄▄▀█▄
+    ▄ ▀▄  ▀▀██ ███▀▀▀▄▀█▄▀ ▀█▀ ▄ ▀█▀█▀▄▀█▀█▄ ▀▀█▄▀ █▄█▀
+    ▄▀ ▄▀ ▀▀▄▄▄ ▀█▀ ▀ █▀▄█▄▀  ▀▀█▄▀ ▄▄█▄▀▀▄  ▀▀█▀▄ ▀▀█▄▀█
+    ▀▄█▀ █▀▀█▀▄▄ ▄▄ ▀ ▀   ██ █▀▄▀▀█▄▀█▀ ▄██▀ ▀█  ▄ █ ██▄█
+    █▄ ▄  ▀█ ▀▀▀█▄█▄▀█ ▄▀ █▀▄▀▀▀ ▀██▄▀██▀█ ▀█ █▄ █ ▀▀██ ▀
+     ▀▀▄  ▀ ▄█ █  ▄▀█▀▀█ ▄█▀▄█  █ ▀    ██▀▀█▀▄▀█ ▀ ▀ █ ▄▄
+     ▄ ▀█▀▀▀█▀ █▀  ██▀▀▄█▄█▀█▀▀▀█▄▀▀ ███▄▄█▄▀▀▄██▀▀▀█▀▄ █
+     ▄▄▀█ ▀ █▀▀ ▀███▄  ▀ ▄█ █ ▀ █▀█ █▄ ▄▄ █ ▀  ▀█ ▀ █▀█▄▀
+    ▀▄█ ▀▀▀█▀▀ █▄█▄  ▀█▄▄  █▀████    ▄ ▄ ▀▀▀ ▀█▄▀▀▀██▀██
+      ▄▄██▀█ ▄▄▀▀█▀▀▄ ▄█ █ █ ▄██ █▀ ██▀▄██▀▄▀ ██ █  ▄▄▀ ▄
+     ▀█▄▄▀▀▀▀▄▀▀██▀ ▀  ▀▀ ▀ ▄ █  ▄  █▀  █ ▀▄▄▀ ▄▀▄▄▄▀▀▄ █
+      ▀█▀█▀▀  ▀▀█▀█ ▀█▀▄███ █ ▄ ▀ ▀█▀▄▄▀▄▄ ▄▄▄▄▀▀██▀▄   ▀
+    █▄██▄ ▀▄███ ▀█▀█▀█▀▀ ▀▄▀█▄▄▀ ▄ ██▀▀██▀▄▀██ ▀▄▄▄  ▄█
+    ████ ▀▀▄▀█ █  ▄▄▄█▀▀█▄█▀ ██ █▀▀█▄██▀▀ ▄▄██▀█ ▀▀ ██ █▄
+      ▀▄█▄▀▀█▄█ ▀  ███▀ ▀█ █▀▀▄█▀██▀▄ ▀  █  ▄ ▀ █ ▄▀▀▀▄▀█
+    ▀█▄▀▀▀▀▀▄▄▀▀▄ ▄█▄▀ ▄▄█▄▄▀▀▀█ █▀▀ ▄▀▀▀▀▀█ ▀▀█ ██▀██▄ █
+       ▀  ▀ █▀ ▄  ▀▄▀██▄▄ █▀█▀▀▀█▀▄█ ▀ ▀▀▀▄█▄ ▄ █▀▀▀█▄▀█▄
+    █▀▀▀▀▀█ ▄███ █▀▄▀ ▄▀▀█▀▀█ ▀ ██ █▄▄ █▄██▀█ ▀▀█ ▀ █  ▀▄
+    █ ███ █  ▀█▀  ▄ ▀   ▀   █▀▀██ ▀▀   ▀▄ ▀ ██▀▀▀▀▀▀█▄  ▀
+    █ ▀▀▀ █ █▄▀█▀█  ▀█▀▀▀█▄ █▀█▄▀▄█▀▀█▀▀▄▀█▀▄▀▄ █▀█▀█▄█▀▀
+    ▀▀▀▀▀▀▀ ▀   ▀ ▀ ▀  ▀▀▀▀▀▀▀ ▀ ▀▀    ▀  ▀▀   ▀ ▀▀▀  ▀ ▀
+
+
+The invoice runs out at 21:30. This window will say when it's paid.
+
+Paid. The wizard puts the kettle on.
+Now it gets made. The order's page shows how it's getting on, with tracking
+once it's posted:
+http://127.0.0.1:3984/order/HS-W2PC0JHQ?t=EiDd2RX4GTp5k76kQLSRFTk5vJS4iNx_kTxYWf
+1yXIs
+You gave no email, so keep that link. It's the only way to follow the order.
+$
+

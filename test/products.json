@@ -1,0 +1,406 @@
+{
+ "currency": "sats",
+ "note": "Estimates for one item delivered to a typical address in the region or country. The exact price comes from POST /api/quote with the address.",
+ "region": "US",
+ "country": "US",
+ "local_currency": "USD",
+ "local_rate": {
+  "per_gbp": 1.27855,
+  "source": "kraken",
+  "fetched_at": "2026-12-25T20:36:56.453Z"
+ },
+ "products": [
+  {
+   "code": "supply-dad-cap",
+   "name": "21M",
+   "item": "Classic dad cap",
+   "type": "hat",
+   "description": "Fixed supply",
+   "url": "SHOP/p/supply-dad-cap",
+   "picture": "SHOP/mockups/supply-black.webp?v=31d5805e23",
+   "colours": [
+    "black",
+    "darkgrey",
+    "navy",
+    "stone",
+    "khaki"
+   ],
+   "stock": {
+    "black": "in_stock",
+    "darkgrey": "in_stock",
+    "navy": "in_stock",
+    "stone": "in_stock",
+    "khaki": "in_stock"
+   },
+   "pictures": {
+    "black": "SHOP/mockups/supply-black.webp?v=31d5805e23",
+    "darkgrey": "SHOP/mockups/supply-darkgrey.webp?v=33200709a7",
+    "navy": "SHOP/mockups/supply-navy.webp?v=5225861012",
+    "stone": "SHOP/mockups/supply-stone.webp?v=202c3c5c8f",
+    "khaki": "SHOP/mockups/supply-khaki.webp?v=fd655d9308"
+   },
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "estimate": {
+    "sats": 65972,
+    "gbp": 25.16,
+    "local": "$32.17"
+   }
+  },
+  {
+   "code": "bitcoin-dad-cap",
+   "name": "₿",
+   "item": "Classic dad cap",
+   "type": "hat",
+   "description": "The sign itself",
+   "url": "SHOP/p/bitcoin-dad-cap",
+   "picture": "SHOP/mockups/bitcoin-black.webp?v=bf4f2df4e0",
+   "colours": [
+    "black",
+    "darkgrey",
+    "navy",
+    "stone",
+    "khaki"
+   ],
+   "stock": {
+    "black": "in_stock",
+    "darkgrey": "in_stock",
+    "navy": "in_stock",
+    "stone": "in_stock",
+    "khaki": "in_stock"
+   },
+   "pictures": {
+    "black": "SHOP/mockups/bitcoin-black.webp?v=bf4f2df4e0",
+    "darkgrey": "SHOP/mockups/bitcoin-darkgrey.webp?v=11448c0a95",
+    "navy": "SHOP/mockups/bitcoin-navy.webp?v=dc9f0cf674",
+    "stone": "SHOP/mockups/bitcoin-stone.webp?v=4c51c0386a",
+    "khaki": "SHOP/mockups/bitcoin-khaki.webp?v=1c508f276a"
+   },
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "estimate": {
+    "sats": 65972,
+    "gbp": 25.16,
+    "local": "$32.17"
+   }
+  },
+  {
+   "code": "heavyweight-hoodie",
+   "name": "Heavyweight hoodie",
+   "item": "Heavyweight hoodie",
+   "type": "hoodie",
+   "description": "Brushed organic cotton, any design",
+   "url": "SHOP/p/heavyweight-hoodie",
+   "picture": "SHOP/mockups/hoodie-nostr-navy.webp?v=02c96be186",
+   "designs": [
+    "supply",
+    "bitcoin",
+    "prompt",
+    "wizard"
+   ],
+   "design_details": [
+    {
+     "code": "supply",
+     "name": "21M",
+     "description": "Fixed supply",
+     "colours": [
+      "black",
+      "navy"
+     ]
+    },
+    {
+     "code": "bitcoin",
+     "name": "₿",
+     "description": "The sign itself",
+     "colours": [
+      "black",
+      "navy"
+     ]
+    },
+    {
+     "code": "prompt",
+     "name": "> hoodie",
+     "description": "Says what it is",
+     "colours": [
+      "black",
+      "navy"
+     ]
+    },
+    {
+     "code": "wizard",
+     "name": "Wizard",
+     "description": "Magic internet money",
+     "colours": [
+      "black",
+      "navy"
+     ]
+    }
+   ],
+   "colours": [
+    "black",
+    "navy"
+   ],
+   "stock": {
+    "black": "in_stock",
+    "navy": "in_stock"
+   },
+   "pictures": {
+    "black": "SHOP/mockups/hoodie-nostr-black.webp?v=96399b6fab",
+    "navy": "SHOP/mockups/hoodie-nostr-navy.webp?v=02c96be186"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "estimate": {
+    "sats": 135928,
+    "gbp": 51.84,
+    "local": "$66.28"
+   },
+   "printed": {
+    "made": "printed",
+    "url": "SHOP/p/satoshi-printed-hoodie",
+    "designs": [
+     "satoshi-yellow"
+    ],
+    "design_details": [
+     {
+      "code": "satoshi-yellow",
+      "name": "SATOSHI arcade",
+      "description": "SATOSHI in big arcade blocks with a stepped shadow.",
+      "print_inches": 10,
+      "print_colours": [
+       {
+        "code": "yellow",
+        "name": "yellow"
+       },
+       {
+        "code": "orange",
+        "name": "orange"
+       },
+       {
+        "code": "white",
+        "name": "white"
+       },
+       {
+        "code": "purple",
+        "name": "purple"
+       },
+       {
+        "code": "green",
+        "name": "green"
+       },
+       {
+        "code": "cyan",
+        "name": "cyan"
+       },
+       {
+        "code": "pink",
+        "name": "pink"
+       }
+      ]
+     }
+    ],
+    "colours": [
+     "black",
+     "navy"
+    ],
+    "stock": {
+     "black": "in_stock",
+     "navy": "in_stock"
+    },
+    "estimate": {
+     "sats": 134460,
+     "gbp": 51.28,
+     "local": "$65.56"
+    }
+   }
+  },
+  {
+   "code": "wizard-heavyweight-hoodie",
+   "name": "Wizard hoodie",
+   "item": "Heavyweight hoodie",
+   "type": "hoodie",
+   "description": "Magic internet money",
+   "url": "SHOP/p/wizard-heavyweight-hoodie",
+   "picture": "SHOP/mockups/hoodie-wizard-black.webp?v=aa4bdf1634",
+   "colours": [
+    "black",
+    "navy"
+   ],
+   "stock": {
+    "black": "in_stock",
+    "navy": "in_stock"
+   },
+   "pictures": {
+    "black": "SHOP/mockups/hoodie-wizard-black.webp?v=aa4bdf1634",
+    "navy": "SHOP/mockups/hoodie-wizard-navy.webp?v=095e616b7f"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "estimate": {
+    "sats": 135928,
+    "gbp": 51.84,
+    "local": "$66.28"
+   }
+  },
+  {
+   "code": "tc-pick-dad-cap",
+   "name": "Custom block cap",
+   "item": "Classic dad cap",
+   "type": "hat",
+   "description": "Any moment of the timechain",
+   "url": "SHOP/p/tc-pick-dad-cap",
+   "picture": "SHOP/mockups/pick-dad-cap-plain-black.webp?v=5079a78610",
+   "designs": [
+    "tc-pick",
+    "tc-pick-race"
+   ],
+   "design_details": [
+    {
+     "code": "tc-pick",
+     "name": "Plain",
+     "description": "Any moment of the timechain",
+     "colours": [
+      "black",
+      "darkgrey",
+      "navy"
+     ]
+    },
+    {
+     "code": "tc-pick-race",
+     "name": "Race",
+     "description": "Any moment of the timechain",
+     "colours": [
+      "black",
+      "darkgrey",
+      "navy"
+     ]
+    }
+   ],
+   "colours": [
+    "black",
+    "darkgrey",
+    "navy"
+   ],
+   "stock": {
+    "black": "in_stock",
+    "darkgrey": "in_stock",
+    "navy": "in_stock"
+   },
+   "pictures": {
+    "black": "SHOP/mockups/pick-dad-cap-plain-black.webp?v=5079a78610",
+    "darkgrey": "SHOP/mockups/pick-dad-cap-plain-darkgrey.webp?v=1e9b96d4df",
+    "navy": "SHOP/mockups/pick-dad-cap-plain-navy.webp?v=078e64cec4"
+   },
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "estimate": {
+    "sats": 71216,
+    "gbp": 27.16,
+    "local": "$34.73"
+   },
+   "custom": {
+    "field": "block",
+    "example": 840000,
+    "note": "the number of a block already mined",
+    "min": 0,
+    "max": 981591
+   }
+  },
+  {
+   "code": "soy-candle",
+   "name": "Soy candle",
+   "item": "Soy candle",
+   "type": "candle",
+   "description": "Scented soy wax, bitcoin on the label",
+   "url": "SHOP/p/bitcoin-soy-candle",
+   "picture": "SHOP/printed/card-candle-bitcoin-waves-jar.webp?v=6d4a0fd60c",
+   "colours": [
+    "clean-cotton",
+    "white-sage-lavender",
+    "sea-salt-orchid",
+    "cinnamon-vanilla",
+    "apple-harvest",
+    "coconut-cardamom",
+    "peppered-passionfruit",
+    "christmas-warmth",
+    "unscented"
+   ],
+   "delivery_working_days": [
+    7,
+    25
+   ],
+   "printed_only": true,
+   "printed": {
+    "made": "printed",
+    "url": "SHOP/p/bitcoin-soy-candle",
+    "designs": [
+     "bitcoin-waves"
+    ],
+    "design_details": [
+     {
+      "code": "bitcoin-waves",
+      "name": "Bitcoin waves",
+      "description": "A small orange bitcoin over dark waves of navy, purple and blue, with an orange glow.",
+      "print_colours": [
+       {
+        "code": "waves",
+        "name": "waves"
+       }
+      ]
+     }
+    ],
+    "colours": [
+     "clean-cotton",
+     "white-sage-lavender",
+     "sea-salt-orchid",
+     "cinnamon-vanilla",
+     "apple-harvest",
+     "coconut-cardamom",
+     "peppered-passionfruit",
+     "christmas-warmth",
+     "unscented"
+    ],
+    "stock": {
+     "clean-cotton": "in_stock",
+     "white-sage-lavender": "in_stock",
+     "sea-salt-orchid": "in_stock",
+     "cinnamon-vanilla": "in_stock",
+     "apple-harvest": "in_stock",
+     "coconut-cardamom": "in_stock",
+     "peppered-passionfruit": "in_stock",
+     "christmas-warmth": "in_stock",
+     "unscented": "in_stock"
+    },
+    "estimate": {
+     "sats": 56479,
+     "gbp": 21.54,
+     "local": "$27.54"
+    }
+   }
+  }
+ ]
+}
