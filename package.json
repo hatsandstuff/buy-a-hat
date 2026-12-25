@@ -5,7 +5,7 @@
   "type": "module",
   "bin": "buy.mjs",
   "engines": { "node": ">=24" },
-  "scripts": { "start": "node buy.mjs", "test": "node --test" },
+  "scripts": { "start": "node buy.mjs", "test": "node --test \"test/*.test.mjs\"" },
   "files": ["buy.mjs", "lib", "AGENTS.md"],
   "homepage": "https://hatsandstuff.com",
   "author": "Hats & Stuff",

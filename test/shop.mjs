@@ -108,20 +108,20 @@ export function sit(shop, argv = [], { columns = 80, rows = 60, env = {}, tty = 
     },
     press(...keys) { for (const k of keys) stdin.write(KEYS[k]); },
     type(text) { stdin.write(`${text}\r`); },
-    /** From the door to the exact price: a navy 21M cap to London. */
-    async toPrice() {
+    /** From the door to the exact price, or to whatever else is said then: a navy 21M cap to London. */
+    async toPrice(then) {
       await seat.until('Design'); stdin.write('21M'); await seat.until('search: 21M'); seat.press('enter');
       await seat.until('On'); seat.press('enter');
       await seat.until('Colour'); await seat.until('Esc'); stdin.write(KEYS.down); stdin.write(KEYS.down); seat.press('enter');
       await seat.until('How many'); seat.press('enter');
-      await seat.until('get the exact price'); seat.press('enter');
-      await seat.toAddress();
+      await seat.until('Next'); await seat.until('Enter'); seat.press('enter');
+      await seat.toAddress(then);
     },
-    async toAddress() {
+    async toAddress(then = 'Type yes to order') {
       await seat.until('Deliver to'); await seat.until('Esc'); seat.press('enter');
       await seat.until('Name:');
       for (const line of ['Satoshi Nakamoto', '1 Example Street', '', 'London', 'SW1A 1AA', '', '']) seat.type(line);
-      await seat.until('Type yes to order');
+      await seat.until(then);
     },
   };
   return seat;

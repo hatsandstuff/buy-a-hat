@@ -31,6 +31,30 @@ test('a hat, from looking to paid', async (t) => {
   assert.match(shop.asked[0].agent, /^buy-a-hat\//);
 });
 
+test('two things in one order: a cap with a number of your own, and a hoodie in a size', async (t) => {
+  const shop = await standIn(t);
+  const seat = sit(shop);
+  await seat.until('Design'); seat.stdin.write('custom'); await seat.until('search: custom'); seat.press('enter');
+  await seat.until('Style'); await seat.until('Esc'); seat.press('down', 'enter');
+  await seat.until('Colour'); await seat.until('Esc'); seat.press('enter');
+  await seat.until('Block number:'); seat.type('99999999999');
+  await seat.until('in that range'); seat.press('back'); seat.type('840,000');
+  await seat.until('How many'); seat.press('back'); seat.type('2');
+  await seat.until('Add something else'); seat.press('down', 'enter');
+  await seat.until('Design'); seat.stdin.write('wizard'); await seat.until('search: wizard'); seat.press('enter');
+  await seat.until('Colour'); await seat.until('Esc'); seat.press('enter');
+  await seat.until('Size'); await seat.until('Esc'); seat.press('down', 'enter');
+  await seat.until('How many'); seat.press('enter');
+  await seat.until('get the exact price'); seat.press('enter');
+  await seat.toAddress();
+  assert.deepEqual(shop.asked.find((a) => a.path === 'quote').body.items, [
+    { product: 'tc-pick-dad-cap', colour: 'black', design: 'tc-pick-race', block: 840000, quantity: 2 },
+    { product: 'heavyweight-hoodie', colour: 'black', design: 'wizard', size: 'M', quantity: 1 },
+  ]);
+  seat.press('ctrlC');
+  await seat.ended;
+});
+
 test('anything but yes orders nothing', async (t) => {
   const shop = await standIn(t);
   const seat = sit(shop);
@@ -48,12 +72,11 @@ test('keys pressed while the price was on its way are not a yes', async (t) => {
   let arrive;
   shop.on.quote = () => new Promise((resolve) => { arrive = () => resolve(undefined); });
   const seat = sit(shop);
-  const there = seat.toPrice();
-  await seat.until('Asking for the exact price');
+  await seat.toPrice('Asking for the exact price');
   seat.type('yes');
   await new Promise((r) => { setTimeout(r, 50); });
   arrive();
-  await there;
+  await seat.until('Type yes to order');
   await new Promise((r) => { setTimeout(r, 100); });
   assert.equal(orders(shop).length, 0);
   seat.press('ctrlC');
@@ -262,13 +285,12 @@ test('a refusal is in the words of the shop, and the address can be put right', 
   const shop = await standIn(t);
   shop.on.quote = (n) => (n === 1 ? { status: 400, json: { error: 'ship_to: Please enter a valid UK postcode.' } } : undefined);
   const seat = sit(shop);
-  const there = seat.toPrice();
-  await seat.until('The shop says: Please enter a valid UK postcode.');
+  await seat.toPrice('The shop says: Please enter a valid UK postcode.');
   await seat.until('Leave'); seat.press('enter');
   await seat.until('Gift message'); seat.press('down', 'down', 'down', 'down', 'down', 'enter');
   await seat.until('Postcode: SW1A 1AA'); seat.type('');
   await seat.until('Done, get the price'); seat.press('enter');
-  await there;
+  await seat.until('Type yes to order');
   assert.equal(shop.count('quote'), 2);
   seat.press('ctrlC');
   await seat.ended;

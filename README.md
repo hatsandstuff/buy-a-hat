@@ -7,11 +7,17 @@ npx github:hatsandstuff/buy-a-hat
 A wizard appears. You pick a hat, say where it's going, see the exact price in sats and pounds, and pay a Lightning
 invoice drawn in your terminal. Then somebody makes the hat and posts it to you. It is a real hat.
 
-![The terminal, with an exact price of a cap and a QR code to pay it](media/screenshot.png)
+![A wizard in text art, with a searchable list of hat designs under him](media/looking.png)
 
 It's from [Hats & Stuff](https://hatsandstuff.com), a small shop in the UK that only takes bitcoin. You need
 [Node](https://nodejs.org) 24 or newer, and nothing else. Looking around needs no address and no wallet, so have a look
 even if your head is fully hatted.
+
+When you say yes to the price, the invoice comes as text to copy and a code to scan:
+
+![An exact price for a cap, then an invoice and its QR code, in the terminal](media/paying.png)
+
+Both pictures are of a test shop, so there's nothing there to pay. `media/session.txt` has the whole visit, step by step.
 
 ## Read it first, if you like
 
