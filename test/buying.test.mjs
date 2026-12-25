@@ -35,15 +35,15 @@ test('two things in one order: a cap with a number of your own, and a hoodie in 
   const shop = await standIn(t);
   const seat = sit(shop);
   await seat.until('Design'); seat.stdin.write('custom'); await seat.until('search: custom'); seat.press('enter');
-  await seat.until('Style'); await seat.until('Esc'); seat.press('down', 'enter');
-  await seat.until('Colour'); await seat.until('Esc'); seat.press('enter');
+  await seat.until('Style'); await seat.until('arrows'); seat.press('down', 'enter');
+  await seat.until('Colour'); await seat.until('arrows'); seat.press('enter');
   await seat.until('Block number:'); seat.type('99999999999');
   await seat.until('in that range'); seat.press('back'); seat.type('840,000');
   await seat.until('How many'); seat.press('back'); seat.type('2');
   await seat.until('Add something else'); seat.press('down', 'enter');
   await seat.until('Design'); seat.stdin.write('wizard'); await seat.until('search: wizard'); seat.press('enter');
-  await seat.until('Colour'); await seat.until('Esc'); seat.press('enter');
-  await seat.until('Size'); await seat.until('Esc'); seat.press('down', 'enter');
+  await seat.until('Colour'); await seat.until('arrows'); seat.press('enter');
+  await seat.until('Size'); await seat.until('arrows'); seat.press('down', 'enter');
   await seat.until('How many'); seat.press('enter');
   await seat.until('get the exact price'); seat.press('enter');
   await seat.toAddress();
@@ -301,7 +301,7 @@ test('a country the shop does not go to is refused before any address is asked f
   const seat = sit(shop);
   await seat.until('Design'); seat.stdin.write('21M'); await seat.until('search: 21M'); seat.press('enter');
   await seat.until('On'); seat.press('enter');
-  await seat.until('Colour'); await seat.until('Esc'); seat.press('enter');
+  await seat.until('Colour'); await seat.until('arrows'); seat.press('enter');
   await seat.until('How many'); seat.press('enter');
   await seat.until('get the exact price'); seat.press('enter');
   await seat.until('Deliver to'); seat.stdin.write('north korea'); await seat.until('search: north korea'); seat.press('enter');
@@ -353,6 +353,23 @@ test('narrow terminals: no line wider than the window but the links and the invo
     const wide = seat.screen().split(/[\r\n]+/).filter((l) => l.length > columns && !/http|lnbcrt/.test(l));
     assert.deepEqual(wide, [], `at ${columns} columns`);
     if (columns < 58) assert.doesNotMatch(seat.screen(), /[▀▄█]/);
+  }
+});
+
+test('status: an order from before, its invoice shown again only if it asks for what is owed', async (t) => {
+  for (const [over, says, code] of [
+    [{}, 'Pay 80,006 sats', 130], [{ total_sats: 90_000, gift_cards: { left_to_pay_sats: TOTAL } }, 'Pay 80,006 sats', 130],
+    [{ total_sats: 40_000 }, "Don't pay anything for this order", 3], [{ status: 'shipped', payment: undefined }, 'Posted.', 0],
+  ]) {
+    const shop = await standIn(t);
+    shop.on.status = () => ({ json: shop.order(over) });
+    const seat = sit(shop, ['status']);
+    await seat.until("Paste the order's link"); seat.type(`${shop.base}/order/HS-TEST01?t=${TOKEN}`);
+    await seat.until(says);
+    if (code === 130) await seat.until('6 sats more than the price');
+    if (code === 130) { await seat.until('Waiting for the payment'); seat.press('ctrlC'); }
+    assert.equal(await seat.ended, code);
+    assert.equal(orders(shop).length, 0);
   }
 });
 
