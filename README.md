@@ -10,7 +10,7 @@ invoice drawn in your terminal. Then somebody makes the hat and posts it to you.
 ![A wizard in text art, with a searchable list of hat designs under him](media/looking.png)
 
 It's from [Hats & Stuff](https://hatsandstuff.com), a small shop in the UK that only takes bitcoin. You need
-[Node](https://nodejs.org) 24 or newer, and nothing else. Looking around needs no address and no wallet, so have a look
+[Node](https://nodejs.org) 24 or newer, and git. Looking around needs no address and no wallet, so have a look
 even if your head is fully hatted.
 
 When you say yes to the price, the invoice comes as text to copy and a code to scan:
@@ -63,8 +63,7 @@ To see how an order is doing, run it with the word `status`. It asks for the ord
 
 ## Awkward terminals
 
-The QR code is black on white whatever your colours are, and needs a window about 60 columns wide. In a narrower one you
-get the invoice as text. `NO_COLOR` is respected; the QR code then assumes a dark window, and `f` swaps it over for a
+The QR code is black on white whatever your colours are. If the window is too narrow for it, you get the invoice as text. `NO_COLOR` is respected; the QR code then assumes a dark window, and `f` swaps it over for a
 light one. `--plain` turns off colour, drawings and moving menus, and asks everything as numbered lists, one line at a
 time.
 

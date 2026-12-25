@@ -31,7 +31,7 @@ test('quote prints the price and orders nothing', async (t) => {
   const { json, code } = await run(shop, ['quote', '--json'], JSON.stringify(ORDER));
   assert.equal(code, 0);
   assert.equal(json.total_sats, TOTAL);
-  assert.match(json.next, /ask\. If they say yes: buy-a-hat order q_1 --confirmed-sats 80000/);
+  assert.match(json.next, /ask\. If they say yes: node buy\.mjs order q_1 --confirmed-sats 80000/);
   assert.equal(shop.count('orders'), 0);
 });
 

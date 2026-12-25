@@ -197,6 +197,8 @@ test('the shop gone for good: two tries at one price, never a new one by itself'
 test('an invoice for another amount is never shown', async (t) => {
   for (const wrong of [
     { payment: { amount_sats: TOTAL, lightning_invoice: invoice(TOTAL * 2) } }, { total_sats: TOTAL + 5000 },
+    { gift_cards: { left_to_pay_sats: TOTAL * 2 }, payment: { amount_sats: TOTAL * 2, lightning_invoice: invoice(TOTAL * 2) } },
+    { gift_cards: { left_to_pay_sats: 900 }, payment: { amount_sats: 900, lightning_invoice: invoice(900) } },
     { payment: { amount_sats: TOTAL, lightning_invoice: invoice(null) } }, { payment: { amount_sats: TOTAL, lightning_invoice: 'lnbcrt1nonsense' } },
   ]) {
     const shop = await standIn(t);
