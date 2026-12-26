@@ -403,3 +403,88 @@ test('ordering needs a person at a keyboard: a pipe full of yes is turned away',
   assert.equal(shop.asked.length, 0);
   assert.match(seat.errors(), /needs a person/);
 });
+
+// ---- The wizard on his way in
+
+const ALL_OF_HIM = /\\_v_\//g;
+
+test('the wizard moves in a window with room for him, and the cursor is put back', async (t) => {
+  const seat = sit(await standIn(t));
+  await seat.until('Design');
+  assert.ok(seat.screen().match(ALL_OF_HIM).length > 5, 'drawn over and over');
+  assert.match(seat.raw(), /\u001b\[33m/, 'the first sixteen colours, for a terminal that says no more');
+  assert.doesNotMatch(seat.raw().split('Hats & Stuff')[0], /38;5/);
+  seat.press('ctrlC');
+  await seat.ended;
+  assert.ok(seat.raw().lastIndexOf('\u001b[?25h') > seat.raw().lastIndexOf('\u001b[?25l'));
+});
+
+test('no wizard in a window too small, and no colour or moving about where it was not asked for', async (t) => {
+  const shop = await standIn(t);
+  for (const size of [{ columns: 40 }, { rows: 18 }]) {
+    const seat = sit(shop, [], size);
+    await seat.until('Design');
+    assert.doesNotMatch(seat.screen(), ALL_OF_HIM);
+    seat.press('ctrlC'); await seat.ended;
+  }
+  const bare = sit(shop, [], { env: { NO_COLOR: '1' } });
+  await bare.until('Design');
+  assert.match(bare.screen(), ALL_OF_HIM);
+  // eslint-disable-next-line no-control-regex
+  assert.doesNotMatch(bare.raw(), /\u001b\[[0-9;]*m/);
+  bare.press('ctrlC'); await bare.ended;
+  for (const [argv, env] of [[['--plain'], {}], [[], { TERM: 'dumb' }]]) {
+    const plain = sit(shop, argv, { env });
+    await plain.until('Design');
+    assert.ok(!plain.raw().includes('\u001b'));
+    assert.doesNotMatch(plain.screen(), ALL_OF_HIM);
+    plain.stop(); await plain.ended;
+  }
+});
+
+test('typing while he is on: straight to the menu, with the letters kept and Enter not', async (t) => {
+  const seat = sit(await standIn(t), [], { speed: 100 }); // minutes of him, unless the keys cut it short
+  await new Promise((r) => { setTimeout(r, 20); });
+  seat.stdin.write('\r');
+  seat.stdin.write('wizard');
+  await seat.until('search: wizard');
+  seat.press('ctrlC');
+  assert.equal(await seat.ended, 130);
+});
+
+test('Ctrl-C while he is on: nothing was ordered, and the cursor comes back', async (t) => {
+  const seat = sit(await standIn(t), [], { speed: 100 });
+  await new Promise((r) => { setTimeout(r, 20); });
+  seat.press('ctrlC');
+  await seat.until('Nothing was ordered');
+  assert.equal(await seat.ended, 130);
+  assert.ok(seat.raw().lastIndexOf('\u001b[?25h') > seat.raw().lastIndexOf('\u001b[?25l'));
+  assert.equal(seat.stdin.raw, false);
+});
+
+test('one strike when the payment lands, and Ctrl-C during it still says it is paid', async (t) => {
+  const shop = await standIn(t);
+  const seat = sit(shop);
+  await seat.toPrice();
+  seat.type('yes');
+  await seat.until('Waiting for the payment');
+  const before = seat.screen().match(ALL_OF_HIM).length;
+  shop.status = 'paid';
+  await seat.until('Paid.');
+  assert.ok(seat.screen().match(ALL_OF_HIM).length > before);
+  assert.equal(await seat.ended, 0);
+
+  shop.status = 'awaiting_payment';
+  const slow = sit(shop, [], { speed: 100 });
+  slow.stdin.write('2');
+  await slow.until('search: 2'); slow.press('back');
+  await slow.toPrice();
+  slow.type('yes');
+  await slow.until('Waiting for the payment');
+  shop.status = 'paid';
+  await slow.until('\\_v_/');
+  slow.press('ctrlC');
+  await slow.until('Paid.');
+  await slow.until(`/order/HS-TEST01?t=${TOKEN}`);
+  assert.equal(await slow.ended, 0);
+});

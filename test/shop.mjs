@@ -78,7 +78,7 @@ export async function standIn(t) {
 
 /** Runs the program in a stand-in terminal. `until(text)` waits for words to appear after the last ones it found, and
  *  `type` and `press` are the person. `screen()` is everything printed so far, without the colour codes. */
-export function sit(shop, argv = [], { columns = 80, rows = 60, env = {}, tty = true } = {}) {
+export function sit(shop, argv = [], { columns = 80, rows = 60, env = {}, tty = true, speed = 0 } = {}) {
   const stdin = Object.assign(new PassThrough(), { isTTY: tty, setRawMode(on) { this.raw = on; } });
   const stdout = Object.assign(new PassThrough(), { isTTY: tty, columns, rows });
   const stderr = new PassThrough();
@@ -92,11 +92,11 @@ export function sit(shop, argv = [], { columns = 80, rows = 60, env = {}, tty = 
   // eslint-disable-next-line no-control-regex
   const screen = () => raw.replace(/\u001b\[[0-9;?]*[A-Za-z]/g, '');
   const ended = main(argv, {
-    stdin, stdout, stderr, env: { BUY_A_HAT_SHOP: shop.base, TERM: 'xterm', ...env }, fetch, pause: 5, onSignal: (s) => { stop = s; },
+    stdin, stdout, stderr, env: { BUY_A_HAT_SHOP: shop.base, TERM: 'xterm', ...env }, fetch, pause: 5, speed, onSignal: (s) => { stop = s; },
   });
   const KEYS = { enter: '\r', down: '\u001b[B', up: '\u001b[A', back: '\u007f', ctrlC: '\u0003' };
   const seat = {
-    ended, screen, stdin, raw: () => raw, errors: () => errors, stop: () => stop(),
+    ended, screen, stdin, stdout, raw: () => raw, errors: () => errors, stop: () => stop(),
     async until(text) {
       const found = () => screen().replace(/\s+/g, ' ').indexOf(text, read);
       if (found() < 0) await new Promise((resolve, reject) => {

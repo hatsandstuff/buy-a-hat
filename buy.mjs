@@ -5,6 +5,7 @@
 //   script.mjs     the same for scripts and agents
 //   ui.mjs         the terminal: menus, typing, and a plain version of both
 //   words.mjs      everything it says
+//   wizard.mjs     the wizard and his lightning
 //   catalogue.mjs, address.mjs, bolt11.mjs, qr.mjs, clean.mjs, term.mjs   one small job each
 import { main } from './lib/main.mjs';
 

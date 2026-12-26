@@ -9,7 +9,7 @@ import { clean, cleanAll } from '../lib/clean.mjs';
 import { draw, qr } from '../lib/qr.mjs';
 import { shopAddress } from '../lib/shop.mjs';
 import { cut, widthOf, wrap } from '../lib/term.mjs';
-import { WIZARD } from '../lib/words.mjs';
+import { HIGH, NARROW, scenes, WIDE, WIZARD } from '../lib/wizard.mjs';
 import { invoice } from './shop.mjs';
 
 // The coffee invoice from the BOLT11 document's examples: 2500 microbitcoin, a minute to pay.
@@ -75,6 +75,34 @@ test('the only shops are the shop and your own machine', () => {
   for (const bad of ['https://example.com', 'http://hatsandstuff.com', 'http://localhost.example.com', 'file:///etc', 'x']) assert.equal(shopAddress(bad), null, bad);
 });
 
-test("every line of the wizard has its colours, and he fits beside anyone's scrollbar", () => {
-  for (const { art, ink } of WIZARD) { assert.equal(art.length, ink.length); assert.ok(art.length < 44); }
+test('every line of the wizard has its colours, and he fits in the narrowest window that gets him', () => {
+  for (const { art, ink } of WIZARD) {
+    assert.equal(art.length, ink.length);
+    assert.ok(art.length <= NARROW);
+    [...art].forEach((c, i) => assert.equal(c === ' ', ink[i] === ' ', `${art} at ${i}`));
+  }
+});
+
+test('his lightning: hundreds of storms, none of it over him, none of it out of the picture, and never a strobe', () => {
+  let seed = 1;
+  const random = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+  for (let n = 0; n < 400; n++) {
+    const short = n % 2 === 1;
+    const columns = [NARROW, 50, WIDE, 200][n % 4];
+    const all = scenes({ columns, short, random });
+    const ms = all.reduce((sum, s) => sum + s.ms, 0);
+    assert.ok(short ? ms < 800 : ms > 1500 && ms < 2500, `${ms} ms`);
+    for (const { rows } of all) {
+      assert.equal(rows.length, HIGH);
+      for (const row of rows) assert.equal(row.length, Math.min(columns, WIDE));
+    }
+    const last = all.at(-1).rows;
+    WIZARD.forEach(({ art }, y) => [...art].forEach((c, x) => { if (c !== ' ') assert.equal(last[y][x][0], c); }));
+    const bolts = (rows) => rows.flat().filter(([c]) => c !== ' ').length - rows.flat().filter(([, i]) => 'bsd'.includes(i)).length;
+    assert.ok(last[4].some(([c], x) => x > 29 && x < 36 && c !== ' '), 'the bolt from the sky reaches the orb');
+    assert.ok(bolts(last) > bolts(WIZARD.map(({ art, ink }) => [...art].map((c, i) => [c, ink[i]]))) + 10, 'some of it stays');
+    // A flash is a storm going out. Three in a second is the limit.
+    const strikes = all.filter((s, i) => i && all[i - 1].rows.flat().filter(([c]) => c !== ' ').length > s.rows.flat().filter(([c]) => c !== ' ').length);
+    assert.ok(strikes.length <= 2);
+  }
 });
