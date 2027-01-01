@@ -10,11 +10,11 @@ test("every pound taken off is on its own line, the one for paying in bitcoin to
   const shop = await standIn(t), usual = shop.quote;
   shop.quote = () => usual({ breakdown: {
     items_gbp: 100, delivery_gbp: 5, offer: { label: '10% off when you spend £100', discount_gbp: 10.5 },
-    bitcoin: { label: '10% off for paying in bitcoin', discount_gbp: 10.5 }, total_gbp: 84, total_sats: TOTAL,
+    bitcoin: { label: '11% off for paying in bitcoin', discount_gbp: 10.5 }, total_gbp: 84, total_sats: TOTAL,
   } });
   const seat = sit(shop);
   await seat.toPrice();
-  assert.match(seat.screen(), /spend £100 +-£10\.50\s+10% off for paying in bitcoin +-£10\.50\s+Total +£84\.00/);
+  assert.match(seat.screen(), /spend £100 +-£10\.50\s+11% off for paying in bitcoin +-£10\.50\s+Total +£84\.00/);
 });
 
 test('a hat, from looking to paid', async (t) => {

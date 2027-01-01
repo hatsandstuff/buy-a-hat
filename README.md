@@ -9,8 +9,8 @@ you. It's a real hat.
 
 ![A wizard in text art, with a searchable list of hat designs under him](media/looking.png)
 
-We're [Hats & Stuff](https://hatsandstuff.com) and we only take bitcoin. You need [Node](https://nodejs.org) 24 or newer,
-and git. You can look around without an address or a wallet.
+We're [Hats & Stuff](https://hatsandstuff.com). You pay in bitcoin here, and our website takes cards too. You need
+[Node](https://nodejs.org) 24 or newer, and git. You can look around without an address or a wallet.
 
 ![An exact price for a cap, then an invoice and its QR code, in the terminal](media/paying.png)
 
